@@ -18,8 +18,8 @@
   }
   function firstName(n) { return n.indexOf(',') > 0 ? n.split(',')[1].trim() : n; }
   function isStudent(n) { return n !== MP.roster.TEACHER_NAME && MP.roster.ROSTER.some(function (s) { return s.name === n; }); }
-  /* every emoji out (the voice would name them), then the site's own spoken() words: "Mr. O" → "Mister O" */
-  function say(t) { MP.voice.say(String(t).replace(/[\p{Extended_Pictographic}️‍⬜]/gu, ' ')); }
+  /* js/say.js's words (no emoji, sets said like Math Fact Review), then the site's own spoken() words: "Mr. O" → "Mister O" */
+  function say(t) { MP.voice.say(MP.say.toSay(t)); }
 
   /* ── sign in (Multi-Digit Multiplication's, without guests: a guest has no list) ── */
   function fillRoster() {
@@ -82,7 +82,8 @@
   function render(r, sayIt) {
     var head = headLine(r), items = r.list ? r.list.items : [];
     $('list-head').textContent = head;
-    $('list-say').dataset.say = (teacherView ? '' : 'Hi, ' + firstName(name) + '! ') + head + (items.length ? ' Start with number 1.' : '');
+    /* "Hi!" with no name (12/4, Ava): a name is never sent to Microsoft, and a name in the line would put two voices in one line */
+    $('list-say').dataset.say = (teacherView ? '' : 'Hi! ') + head + (items.length ? ' Start with number 1.' : '');
     $('list-say').classList.remove('hidden');
     $('list-note').textContent = r.from === 'sample' ? '👀 A made-up sample list. Nothing is saved or sent.'
       : r.from === 'device' ? '⚠️ This is your list from before. The newest list did not load.'

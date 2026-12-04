@@ -75,16 +75,18 @@
   teacher: [['⬆️', 'Order of the lists', 'Move sites up and down on the sample lists.'], ['👀', "A student's list", 'Any sample list, the way a student sees it.'], ['🛡️', 'Nothing is saved', 'Gone when you leave.']]
 };</script>
 <script src="share.js?v=d3cffeb7"></script>
-<!-- Ava: the QPS hub's player, unchanged (Multi-Digit Multiplication's copy). No recordings yet in the mock-up, so every line is said
-     by the device's own voice until the wording is set and recorded. Lines with a student's name always stay on the device's voice. -->
-<script>window.AVA_LINES = {};</script>
+<!-- Ava (Marcos 12/4: "record ava"): every sentence the site can say is recorded (tools/ava_lines.js → tools/make_ava.py);
+     ava-voice.js is the QPS hub's player, unchanged, and plays a line's sentences one after another. The top line says "Hi!"
+     with no name (a name is never sent to Microsoft). A sentence with no recording would fall back to the device voice. -->
+<script src="ava-lines.js?v=f61e2440"></script>
 <script src="ava-voice.js?v=78993ad1"></script>
 <script src="js/roster.js?v=ccdae185"></script>
+<script src="js/say.js?v=e3f5a59a"></script>
 <script src="js/speech.js?v=8e031531"></script>
 <script src="js/voice.js?v=6ef258d1"></script>
 <script src="js/sites.js?v=ae3f7e20"></script>
 <script src="js/list.js?v=f6a56005"></script>
 <script src="js/order-editor.js?v=f0dde641"></script>
-<script src="js/app.js?v=b77c8714"></script>
+<script src="js/app.js?v=0fcbd368"></script>
 </body>
 </html>
