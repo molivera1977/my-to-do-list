@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <!-- tab icon: the 📋 emoji, drawn by the viewer's own emoji font (the dashboard's way) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=7544b4d2">
+</head>
+<body>
+<main class="card">
+  <h1 id="main-title"><span class="t-icon" aria-hidden="true">📋</span> My To-Do List</h1>
+
+  <!-- sign in -->
+  <section id="login-screen" class="screen hidden">
+    <p class="sub">Sign in to see what you still need to finish.</p>
+    <!-- Guest view (share.js: ?share=…): a made-up sample list, nothing read or sent -->
+    <button type="button" id="guest-start" class="big-btn hidden" data-guest-start>▶ Start</button>
+    <div class="login-box">
+      <label for="name-select">👤 Select your name:</label>
+      <select id="name-select"><option value="">-- Choose your name --</option></select>
+      <div id="pin-section" class="hidden">
+        <label for="student-pin">🔒 Enter your student number:</label>
+        <input type="password" id="student-pin" placeholder="Student number…" autocomplete="new-password">
+        <button type="button" class="big-btn" id="sign-in">✅ Sign In</button>
+      </div>
+      <div class="login-error" id="login-error" role="alert"></div>
+    </div>
+    <div class="teacher-link"><button type="button" id="teacher-link">Teacher Access</button></div>
+  </section>
+
+  <!-- 📋 the list -->
+  <section id="list-screen" class="screen hidden">
+    <div class="student-bar" id="student-bar"><span>👋 Hi, <strong id="hi-name"></strong>!</span><button type="button" class="link-btn js-signout">Not you?</button></div>
+    <div class="t-bar hidden" id="teacher-bar"><span id="teacher-what"></span><button type="button" class="t-exit" id="teacher-back">← Teacher screen</button></div>
+    <p class="list-top" aria-live="polite"><button type="button" class="say hidden" id="list-say" aria-label="Listen">🔊</button><span id="list-head" tabindex="-1"></span></p>
+    <p class="list-note" id="list-note"></p>
+    <div class="all-done hidden" id="all-done" aria-hidden="true">🎉</div>
+    <ol class="items" id="items"></ol>
+    <button type="button" class="big-btn second" id="reload-btn">🔄 Check my list again<span class="btn-sub">See your newest list.</span></button>
+    <button type="button" class="back-btn js-signout" id="signout-btn">🚪 Sign Out<span class="btn-sub">Only when you are all done. You will go back to the start.</span></button>
+  </section>
+
+  <!-- 🧑‍🏫 teacher -->
+  <section id="teacher-screen" class="screen hidden">
+    <div class="t-bar"><span class="t-title">🧑‍🏫 Teacher</span><span class="t-note">Only the order of the lists is saved. Nothing else is saved or sent.</span><button type="button" class="t-exit" id="t-exit">✕ Exit teacher</button></div>
+    <p class="t-line">Each list is your dashboard's <b>📋 Who Owes What</b> row for that student. The lists update while your dashboard is open.</p>
+    <p class="t-line t-warn" id="t-sample">👀 Guest view: every student shows a made-up sample list. Nothing is saved or sent.</p>
+
+    <h2 class="t-h">⬆️⬇️ Order of the lists</h2>
+    <p class="t-line">Move a site up to put it higher on every student's list. Each student still sees only the sites on their own list. Each move is saved.</p>
+    <p class="t-line o-status" id="o-status" role="status" aria-live="polite"></p>
+    <ol class="o-list" id="o-list"></ol>
+    <p class="t-line hidden" id="o-empty">No student has anything on a list right now.</p>
+    <button type="button" class="t-act gray" id="o-reset" disabled>↩️ Back to the dashboard's order<span>Forget your order. The lists go back to the order your dashboard sends.</span></button>
+
+    <h2 class="t-h">👀 A student's list</h2>
+    <label for="t-student" class="t-label">Student</label>
+    <select id="t-student"><option value="">-- Choose a student --</option></select>
+    <button type="button" class="t-act" id="t-see">👀 See this student's list<span>The list the way the student sees it, in your order. Nothing is saved.</span></button>
+  </section>
+</main>
+
+<div id="pin-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title"><div class="pin-inner">
+  <h3 id="pin-modal-title">🧑‍🏫 Teacher</h3><p>Enter the Teacher PIN.</p>
+  <input type="password" id="pin-modal-input" placeholder="Teacher PIN…" maxlength="10" autocomplete="off" aria-label="Teacher PIN">
+  <div id="pin-modal-error" role="alert"></div>
+  <button type="button" class="chk" id="pin-ok">✅ Confirm</button> <button type="button" class="chk gray" id="pin-cancel">✕ Cancel</button>
+</div></div>
+
+<!-- Guest view's cards (share.js v8 SHARE_CARDS): this site has no answer key and no Try it -->
+<script>window.SHARE_CARDS = {
+  student: [['📋', 'A sample list', 'Made up. The way a student sees it.'], ['🔗', 'A Go button for each site', 'It opens that site in a new tab.'], ['🛡️', 'Nothing is saved', 'Nothing goes to Mr. O.']],
+  teacher: [['⬆️', 'Order of the lists', 'Move sites up and down on the sample lists.'], ['👀', "A student's list", 'Any sample list, the way a student sees it.'], ['🛡️', 'Nothing is saved', 'Gone when you leave.']]
+};</script>
+<script src="share.js?v=d3cffeb7"></script>
+<!-- Ava: the QPS hub's player, unchanged (Multi-Digit Multiplication's copy). No recordings yet in the mock-up, so every line is said
+     by the device's own voice until the wording is set and recorded. Lines with a student's name always stay on the device's voice. -->
+<script>window.AVA_LINES = {};</script>
+<script src="ava-voice.js?v=78993ad1"></script>
+<script src="js/roster.js?v=ccdae185"></script>
+<script src="js/speech.js?v=8e031531"></script>
+<script src="js/voice.js?v=6ef258d1"></script>
+<script src="js/sites.js?v=ae3f7e20"></script>
+<script src="js/list.js?v=f6a56005"></script>
+<script src="js/order-editor.js?v=f0dde641"></script>
+<script src="js/app.js?v=b77c8714"></script>
+</body>
+</html>

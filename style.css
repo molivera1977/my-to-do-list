@@ -1,0 +1,105 @@
+/* My To-Do List. Kid text 21 px, Multi-Digit Multiplication's look (white card on a color wash, Comic Sans, big buttons).
+   Each item = a numbered row: the portal card's own picture, the site's name, what to do, where the kid is, and a Go button. */
+:root { --ink:#222; --muted:#4f5866; --brand:#1d4ed8; --brand-dark:#163a9e; --wash1:#1d4ed8; --wash2:#7c3aed;
+  --go:#0e7c66; --go-dark:#0a5a4a;
+  --none:#475569; --none-bg:#f1f5f9; --working:#8a5a00; --working-bg:#fff6dc; --retry:#b42318; --retry-bg:#fdecea; --next:#1e6b3f; --next-bg:#e6f6ec; }
+* { box-sizing:border-box; }
+html { font-size:21px; }
+body { margin:0; min-height:100vh; color:var(--ink); font-family:"Comic Sans MS","Comic Sans",cursive,sans-serif; line-height:1.5;
+  background:linear-gradient(135deg,var(--wash1) 0%,var(--wash2) 100%) fixed; padding:1px 0 1rem; }
+.card { max-width:900px; margin:.7rem auto; background:#fff; border-radius:20px; padding:1.1rem 1.4rem 1.4rem; box-shadow:0 10px 30px #0005; }
+@media (max-width:600px) { html { font-size:19px; } .card { margin:.6rem 10px; padding:.9rem .8rem; } }
+h1 { margin:0; font-size:1.5rem; text-align:center; line-height:1.15; color:var(--brand-dark); }
+.card:has(#login-screen:not(.hidden)) h1 { font-size:2.4rem; margin:.3rem 0 .2rem; }
+.t-icon { font-size:.9em; }
+.hidden { display:none !important; }
+.sub { margin:.2rem 0 .4rem; color:var(--muted); font-size:1rem; text-align:center; }
+button { font:inherit; cursor:pointer; }
+:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+
+/* sign in (Multi-Digit Multiplication's) */
+.login-box { max-width:400px; margin:.6rem auto 0; }
+.login-box label { display:block; font-weight:bold; margin:.6rem 0 .2rem; color:#445; }
+.login-box select, .login-box input, #t-student { width:100%; font:inherit; font-size:1rem; padding:.5rem .6rem; border:3px solid #c9d2db; border-radius:12px; background:#fff; }
+.login-error { color:var(--retry); font-weight:bold; min-height:1.5em; margin-top:.5rem; text-align:center; }
+.teacher-link { text-align:right; margin-top:.4rem; line-height:1; }
+/* Teacher Access, the 10/23 look: small plain words, 12px #767676, no box */
+#teacher-link { border:0; background:none; padding:0; font-size:12px; font-family:system-ui,sans-serif; color:#767676; user-select:none; }
+.big-btn { display:block; width:100%; max-width:460px; margin:.9rem auto 0; padding:.6rem 1rem; border:0; border-radius:14px; background:var(--brand); color:#fff; font-size:1.1rem; box-shadow:0 4px 0 var(--brand-dark); }
+.big-btn.second { background:#fff; color:var(--brand-dark); border:3px solid var(--brand); box-shadow:0 4px 0 #c7d2fe; }
+.btn-sub { display:block; font-size:.72em; opacity:.92; font-weight:normal; }
+.back-btn { display:block; margin:1rem auto 0; padding:.4rem 1rem; border:2px solid #9aa8b5; border-radius:12px; background:#fff; color:#345; font-size:.85rem; }
+.link-btn { border:0; background:none; color:#556; text-decoration:underline; font-size:.8rem; }
+.student-bar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; background:#f3f6f9; border-radius:50px; padding:.25rem 1rem; margin:.6rem 0; font-size:.9rem; }
+.say { flex:none; border:0; background:#fff; border-radius:50%; width:2.1rem; height:2.1rem; padding:0; box-shadow:0 1px 4px #0003; margin-right:.45rem; }
+
+/* the list */
+.list-top { display:flex; align-items:center; justify-content:center; margin:.8rem 0 .1rem; font-size:1.3rem; font-weight:bold; text-align:center; }
+#list-head:focus { outline:none; }
+.list-note { text-align:center; color:var(--muted); margin:0 0 .6rem; font-size:.95rem; }
+.all-done { text-align:center; font-size:4rem; line-height:1.2; }
+.items { list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
+.item { display:grid; grid-template-columns:2.4rem 200px 1fr; gap:.9rem; align-items:start; padding:.8rem; border:3px solid #dbe2ea; border-left-width:10px; border-radius:18px; background:#fff; box-shadow:0 3px 0 #e6ebf1; }
+.item.none { border-left-color:var(--none); } .item.working { border-left-color:#e0a100; } .item.retry { border-left-color:var(--retry); } .item.next { border-left-color:var(--next); }
+.num { display:grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%; background:var(--brand); color:#fff; font-weight:bold; font-size:1.1rem; }
+.pic { width:200px; aspect-ratio:1.65; border-radius:12px; overflow:hidden; background:#eef2f7; display:grid; place-items:center; font-size:2.4rem; border:2px solid #dbe2ea; }
+.pic img { width:100%; height:100%; object-fit:cover; display:block; }
+.body { min-width:0; }
+.top { display:flex; align-items:center; }
+.site { margin:0; font-size:1.15rem; line-height:1.25; color:var(--brand-dark); }
+.mine { margin:.3rem 0 0; font-weight:bold; color:#7a3e00; font-size:.95rem; }
+.what { margin:.3rem 0 0; padding-left:1.2rem; font-size:1.05rem; }
+.what li { margin:.1rem 0; }
+.note { margin:.2rem 0 0; color:var(--muted); font-size:.95rem; }
+.chip { display:inline-block; margin:.45rem 0 0; padding:.15rem .7rem; border-radius:50px; font-weight:bold; font-size:.9rem; }
+.chip.none { color:var(--none); background:var(--none-bg); } .chip.working { color:var(--working); background:var(--working-bg); }
+.chip.retry { color:var(--retry); background:var(--retry-bg); } .chip.next { color:var(--next); background:var(--next-bg); }
+.go { display:block; margin:.6rem 0 0; padding:.5rem .9rem; border-radius:14px; background:var(--go); color:#fff; text-decoration:none; font-weight:bold; font-size:1.05rem; box-shadow:0 4px 0 var(--go-dark); max-width:520px; }
+.go:hover { background:#0b6b58; }
+.go:active { transform:translateY(2px); box-shadow:0 2px 0 var(--go-dark); }
+@media (max-width:700px) {
+  .item { grid-template-columns:2.2rem 1fr; }
+  .pic { grid-column:2; width:100%; max-width:320px; }
+  .body { grid-column:1 / -1; }
+}
+
+/* teacher */
+.t-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; background:#fff3cd; border:2px solid #e0b100; border-radius:12px; padding:.35rem .7rem; margin:.6rem 0; font-size:.85rem; }
+.t-title { font-weight:bold; } .t-note { color:#5c4a00; flex:1; }
+#teacher-what { flex:1; font-weight:bold; color:#5c4a00; }
+.t-exit { border:2px solid #b08900; background:#fff; border-radius:10px; padding:.15rem .6rem; font-size:.8rem; }
+.t-line { font-size:.9rem; margin:.5rem 0; } .t-warn { background:#fff6dc; border-radius:10px; padding:.3rem .6rem; }
+.t-label { display:block; font-weight:bold; margin:.8rem 0 .2rem; }
+.t-act { display:block; width:100%; max-width:460px; margin:.8rem 0 0; padding:.5rem .9rem; border:0; border-radius:12px; background:var(--brand); color:#fff; font-size:1rem; text-align:left; }
+.t-act span { display:block; font-size:.75em; opacity:.92; }
+.t-act.gray { background:#fff; color:#334; border:2px solid #9aa8b5; } .t-act:disabled { opacity:.5; cursor:default; }
+.t-h { font-size:1.05rem; color:var(--brand-dark); margin:1.3rem 0 .2rem; padding-top:.8rem; border-top:2px solid #e6e8ec; }
+
+/* ⬆️⬇️ the order of the lists */
+.o-status { font-weight:bold; color:#334; min-height:1.4em; }
+.o-list { list-style:none; margin:.4rem 0 0; padding:0; display:grid; gap:.45rem; }
+.o-row { display:grid; grid-template-columns:1.9rem 96px 1fr auto auto auto; gap:.55rem; align-items:center; padding:.4rem .55rem; border:2px solid #dbe2ea; border-radius:14px; background:#fff; }
+.o-num { display:grid; place-items:center; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--brand); color:#fff; font-weight:bold; font-size:.85rem; }
+.o-pic { width:96px; aspect-ratio:1.65; border-radius:8px; overflow:hidden; background:#eef2f7; display:grid; place-items:center; font-size:1.5rem; }
+.o-pic img { width:100%; height:100%; object-fit:cover; display:block; }
+.o-name { font-weight:bold; font-size:.9rem; color:var(--brand-dark); line-height:1.25; }
+.o-name small { display:block; font-weight:normal; color:var(--muted); font-size:.75rem; }
+.o-btn { border:2px solid var(--brand); background:#fff; color:var(--brand-dark); border-radius:10px; padding:.2rem .55rem; font-size:.78rem; white-space:nowrap; }
+.o-btn:hover:not(:disabled) { background:#eef2ff; }
+.o-btn:disabled { border-color:#cbd2db; color:#8a94a3; cursor:default; }
+/* a phone (12/4 test: the three buttons pushed each row 150 px past a 375 px screen): the buttons get their own line under the name */
+@media (max-width:700px) {
+  .o-row { grid-template-columns:1.9rem repeat(3, minmax(0, 1fr)); row-gap:.35rem; }
+  .o-pic { display:none; }
+  .o-name { grid-column:2 / -1; }
+  .o-btn { grid-row:2; white-space:normal; padding:.25rem .3rem; }
+  .o-btn[data-move="up"] { grid-column:2; } .o-btn[data-move="down"] { grid-column:3; } .o-btn[data-move="top"] { grid-column:4; }
+}
+
+/* the Teacher PIN box (Multi-Digit Multiplication's) */
+#pin-modal { position:fixed; inset:0; background:#0007; display:grid; place-items:center; z-index:50; }
+.pin-inner { background:#fff; border-radius:16px; padding:1rem 1.2rem; width:min(360px,92vw); text-align:center; }
+.pin-inner input { width:100%; font:inherit; padding:.4rem .6rem; border:3px solid #c9d2db; border-radius:10px; }
+#pin-modal-error { color:var(--retry); min-height:1.4em; font-weight:bold; font-size:.85rem; }
+.chk { border:0; border-radius:10px; padding:.35rem .9rem; background:var(--brand); color:#fff; } .chk.gray { background:#6b7280; }
+@media (prefers-reduced-motion:reduce) { .go:active { transform:none; } }
