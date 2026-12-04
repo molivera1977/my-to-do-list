@@ -11,6 +11,12 @@ body { margin:0; min-height:100vh; color:var(--ink); font-family:"Comic Sans MS"
 @media (max-width:600px) { html { font-size:19px; } .card { margin:.6rem 10px; padding:.9rem .8rem; } }
 h1 { margin:0; font-size:1.5rem; text-align:center; line-height:1.15; color:var(--brand-dark); }
 .card:has(#login-screen:not(.hidden)) h1 { font-size:2.4rem; margin:.3rem 0 .2rem; }
+/* the sign-in card in the middle of the screen, a little above center (12/4, Marcos: "why is it so close to the top": it had
+   16 px above it and 300+ px of empty color below). Auto margins, so a card taller than the screen still starts at the top.
+   A set width, because a card with auto side margins in a column would shrink to its words. The list stays at the top. */
+body:has(#login-screen:not(.hidden)) { display:flex; flex-direction:column; padding:.7rem 0 6vh; }
+body:has(#login-screen:not(.hidden)) .card { width:min(900px, 100%); margin-block:auto; }
+@media (max-width:600px) { body:has(#login-screen:not(.hidden)) .card { width:calc(100% - 20px); } }   /* the phone's 10 px sides */
 .t-icon { font-size:.9em; }
 .hidden { display:none !important; }
 .sub { margin:.2rem 0 .4rem; color:var(--muted); font-size:1rem; text-align:center; }
