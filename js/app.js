@@ -9,7 +9,15 @@
     retry:   { chip: '🔁 Try this part again.', css: 'retry' },
     next:    { chip: '➡️ Do the next part.', css: 'next' }
   };
-  var name = '', teacherView = false, turn = 0, loadedAt = 0;
+  /* 🏫 At school only (12/4, Marcos: "the one thing I want grayed out are tests and SBAC practices. Everything else can be
+     done from home except these."): away from school, by the test sites' own school day (school-clock.js: Monday–Friday
+     8:40–3:10 on a school day, the time from the site's address), a test (the dashboard sends test: true) or an SBAC
+     practice is gray, with no Go button, and says why. Never in the guest view (the test sites' rule). */
+  var SCHOOL_WHY = {
+    test: ['This is a test.', 'You will take it at school.'],
+    sbac: ['This is SBAC practice.', 'You will do it at school.']
+  }, SCHOOL_CHECK_MS = 30000;
+  var name = '', teacherView = false, turn = 0, loadedAt = 0, lastR = null, lastAtSchool = null;
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function show(which) {
@@ -52,6 +60,26 @@
     $('name-select').value = ''; nameChosen(); show('login');
   }
 
+  /* ── 🏫 at school only ── */
+  function atSchoolNow() { return !window.SchoolClock || SchoolClock.atSchool(); }
+  function schoolOnly(it) {   // '' = it can be done here and now; 'test' | 'sbac' = gray, and why
+    if (window.SHARE_MODE || atSchoolNow()) return '';
+    return /^sbac-/.test(it.site) ? 'sbac' : it.test ? 'test' : '';
+  }
+  /* where to start: the first one that can be done here and now */
+  function startLine(items, shut) {
+    var open = [];
+    items.forEach(function (it, i) { if (!shut[i]) open.push(i + 1); });
+    var k = items.length - open.length;
+    if (!k) return 'Start with number 1.';
+    if (!open.length) return items.length === 1 ? 'It is at school only.' : 'They are all at school only.';
+    return k + (k === 1 ? ' is' : ' are') + ' at school only. Start with number ' + open[0] + '.';
+  }
+  /* 8:40 in the morning and 3:10 in the afternoon: the list grays and un-grays on its own, without a word said */
+  function schoolCheck() {
+    if (lastR && name && !$('list-screen').classList.contains('hidden') && atSchoolNow() !== lastAtSchool) render(lastR, false, true);
+  }
+
   /* ── the list ── */
   function openList(n, asTeacher) {
     name = n; teacherView = asTeacher;
@@ -66,6 +94,7 @@
   }
   function load(sayIt) {
     var mine = ++turn;
+    lastR = null;
     $('items').innerHTML = '';
     $('list-head').textContent = '⏳ Getting your list…';
     $('list-say').classList.add('hidden');
@@ -79,30 +108,33 @@
     if (!n) return teacherView ? '✅ ' + firstName(name) + ' is all done. Nothing is on the list.' : '✅ You are all done! Nothing is on your list.';
     return who + ' ' + n + (n === 1 ? ' thing' : ' things') + ' to finish.';
   }
-  function render(r, sayIt) {
-    var head = headLine(r), items = r.list ? r.list.items : [];
+  function render(r, sayIt, quiet) {
+    lastR = r; lastAtSchool = atSchoolNow();
+    var head = headLine(r), items = r.list ? r.list.items : [], shut = items.map(schoolOnly), start = startLine(items, shut);
+    $('items').innerHTML = '';
     $('list-head').textContent = head;
     /* "Hi!" with no name (12/4, Ava): a name is never sent to Microsoft, and a name in the line would put two voices in one line */
-    $('list-say').dataset.say = (teacherView ? '' : 'Hi! ') + head + (items.length ? ' Start with number 1.' : '');
+    $('list-say').dataset.say = (teacherView ? '' : 'Hi! ') + head + (items.length ? ' ' + start : '');
     $('list-say').classList.remove('hidden');
     $('list-note').textContent = r.from === 'sample' ? '👀 A made-up sample list. Nothing is saved or sent.'
       : r.from === 'device' ? '⚠️ This is your list from before. The newest list did not load.'
       : !r.list ? 'Ask Mr. O for help. Then press "Check my list again."'
-      : items.length ? 'Start with number 1.' : 'Great job! Check back tomorrow.';
+      : items.length ? start : 'Great job! Check back tomorrow.';
     $('all-done').classList.toggle('hidden', !(r.list && !items.length));
-    items.forEach(function (it, i) { $('items').appendChild(card(it, i + 1)); });
-    $('list-head').focus();
+    items.forEach(function (it, i) { $('items').appendChild(card(it, i + 1, shut[i])); });
+    if (!quiet) $('list-head').focus();
     if (sayIt && !teacherView) say($('list-say').dataset.say);
   }
-  function card(it, n) {
+  function card(it, n, shut) {
     var site = MP.sites[it.site] || { name: 'Mr. O\'s Class Portal', url: 'https://mroteacher.com/class-portal/', pic: '', icon: '📋' };
-    var st = STATE[it.state], li = el('li', 'item ' + st.css);
+    var st = STATE[it.state], li = el('li', 'item ' + st.css + (shut ? ' shut' : ''));
     var num = el('span', 'num', String(n)); num.setAttribute('aria-hidden', 'true');
     var pic = el('div', 'pic');
     if (site.pic) { var img = el('img'); img.src = site.pic; img.alt = ''; img.loading = 'lazy'; pic.appendChild(img); } else pic.textContent = site.icon;
     var body = el('div', 'body');
     var top = el('div', 'top');
-    var spoken = [site.name + '.'].concat(it.mine ? ['Mister O picked this for you.'] : [], it.lines, it.note ? [it.note] : [], [st.chip]).join(' ');
+    var spoken = [site.name + '.'].concat(it.mine ? ['Mister O picked this for you.'] : [], it.lines, it.note ? [it.note] : [], [st.chip],
+      shut ? ['At school only.'].concat(SCHOOL_WHY[shut]) : []).join(' ');
     var sayBtn = el('button', 'say', '🔊'); sayBtn.type = 'button'; sayBtn.dataset.say = spoken; sayBtn.setAttribute('aria-label', 'Listen to number ' + n);
     top.appendChild(sayBtn); top.appendChild(el('h2', 'site', site.name));
     body.appendChild(top);
@@ -112,10 +144,17 @@
     body.appendChild(what);
     if (it.note) body.appendChild(el('p', 'note', it.note));
     body.appendChild(el('p', 'chip ' + st.css, st.chip));
-    var go = el('a', 'go'); go.href = site.url; go.target = '_blank'; go.rel = 'noopener';
-    go.appendChild(document.createTextNode('▶️ Go to ' + site.name));
-    go.appendChild(el('span', 'btn-sub', 'Opens in a new tab. Your list stays here.'));
-    body.appendChild(go);
+    if (shut) {   // no Go button: a gray box that says why
+      var box = el('p', 'shut-box');
+      box.appendChild(document.createTextNode('🏫 At school only'));
+      box.appendChild(el('span', 'btn-sub', SCHOOL_WHY[shut].join(' ')));
+      body.appendChild(box);
+    } else {
+      var go = el('a', 'go'); go.href = site.url; go.target = '_blank'; go.rel = 'noopener';
+      go.appendChild(document.createTextNode('▶️ Go to ' + site.name));
+      go.appendChild(el('span', 'btn-sub', 'Opens in a new tab. Your list stays here.'));
+      body.appendChild(go);
+    }
     li.appendChild(num); li.appendChild(pic); li.appendChild(body);
     return li;
   }
@@ -158,6 +197,8 @@
     $('t-exit').addEventListener('click', exitTeacher);
     $('teacher-back').addEventListener('click', openTeacher);
     MP.orderEditor.listen();
+    if (window.SchoolClock) SchoolClock.whenKnown(schoolCheck);
+    setInterval(schoolCheck, SCHOOL_CHECK_MS);
     /* back from a site in another tab: the newest list, without a word said */
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && name && !$('list-screen').classList.contains('hidden') && Date.now() - loadedAt > RELOAD_AFTER_MS) load(false);

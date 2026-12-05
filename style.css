@@ -63,6 +63,13 @@ button { font:inherit; cursor:pointer; }
 .go { display:block; margin:.6rem 0 0; padding:.5rem .9rem; border-radius:14px; background:var(--go); color:#fff; text-decoration:none; font-weight:bold; font-size:1.05rem; box-shadow:0 4px 0 var(--go-dark); max-width:520px; }
 .go:hover { background:#0b6b58; }
 .go:active { transform:translateY(2px); box-shadow:0 2px 0 var(--go-dark); }
+/* 🏫 at school only (a test or an SBAC practice, away from school): the card grayed out, a gray box where the Go button was */
+.item.shut { background:#f3f4f6; border-color:#d6dae0; border-left-color:#9ca3af; box-shadow:none; }
+.item.shut .num { background:#6b7280; }
+.item.shut .pic img { filter:grayscale(1); opacity:.5; }
+.item.shut .site, .item.shut .mine, .item.shut .what, .item.shut .note { color:#4b5563; }   /* gray, still 7:1 on the card */
+.item.shut .chip { color:#4b5563; background:#e5e7eb; }
+.shut-box { margin:.6rem 0 0; padding:.5rem .9rem; border-radius:14px; background:#e5e7eb; border:2px dashed #9ca3af; color:#374151; font-weight:bold; font-size:1.05rem; max-width:520px; }
 @media (max-width:700px) {
   .item { grid-template-columns:2.2rem 1fr; }
   .pic { grid-column:2; width:100%; max-width:320px; }

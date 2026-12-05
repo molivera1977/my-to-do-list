@@ -22,7 +22,7 @@
     if (!site) return null;
     var lines = Array.isArray(it.lines) ? it.lines.map(function (l) { return text(l, 160); }).filter(Boolean).slice(0, 6) : [];
     return { site: site, mine: it.mine === true, lines: lines, note: text(it.note, 160),
-      state: STATES.indexOf(it.state) >= 0 ? it.state : 'none' };
+      state: STATES.indexOf(it.state) >= 0 ? it.state : 'none', test: it.test === true };   // test: the dashboard says it is a test
   }
   function cleanList(raw) {
     var data = raw;
