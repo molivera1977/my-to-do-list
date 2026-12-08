@@ -21,6 +21,7 @@
     'parts-of-speech-hq':         site('Parts of Speech HQ', 'parts-of-speech-hq/', 'parts-of-speech-hq-2026.webp', '📖'),
     'after-the-qps':              site('After the QPS', 'after-the-qps/', 'after-the-qps-bright2-2026.webp', '📖'),
     'inference-practice':         site('Inference Practice', 'inference-practice/', 'inference-practice-2026.webp?v=2', '📖'),
+    'find-the-proof':             site('Find The Proof: Looking for Supporting Details and Evidence', 'find-the-proof/', 'find-the-proof-2026.webp', '📖'),
     'the-talent-show':            site('The Talent Show - Review and Test', 'class-portal/the-talent-show/', 'talent-show-2026.webp', '📖'),
     'sbac-read-literary':         site('SBAC Practice: Read Literary Texts', 'sbac-read-literary-iab-review/', 'sbac-read-literary-2026.webp', '📖'),
     'rad-practice':               site('R.A.D. Practice', 'rad-practice/', 'rad-practice-2026.webp', '📖'),
