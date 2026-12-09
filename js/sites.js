@@ -34,7 +34,9 @@
     'math-module-1':              site('Math Module 1 Review and Test', 'class-portal/math-module-1/', 'math-module-1-2026.webp', '🔢'),
     'sbac-inferences-lit':        site('SBAC Practice: Inferences', 'sbac-inferences-lit-fiab-review/', 'sbac-inferences-lit-fiab-review.webp', '📖'),
     'sbac-place-value':           site('SBAC Practice: Place Value', 'sbac-place-value-fiab-review/', 'sbac-place-value-fiab-review.webp', '🔢'),
-    'rad-online-quiz-1':          site('R.A.D. Online Quiz 1', 'rad-online-quiz-1/', 'rad-online-quiz-1.webp', '📖')
+    'rad-online-quiz-1':          site('R.A.D. Online Quiz 1', 'rad-online-quiz-1/', 'rad-online-quiz-1.webp', '📖'),
+    // 🏟️ 12/9: the IXL Arena (the dashboard sends it from the IXL Finish List). The portal's own IXL card: its picture and sign-in link.
+    'ixl-arena':                  { name: 'IXL Arena', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '🏟️' }
   };
   window.MP = window.MP || {};
   window.MP.sites = SITES;

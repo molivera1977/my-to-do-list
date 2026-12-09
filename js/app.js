@@ -15,7 +15,8 @@
      practice is gray, with no Go button, and says why. Never in the guest view (the test sites' rule). */
   var SCHOOL_WHY = {
     test: ['This is a test.', 'You will take it at school.'],
-    sbac: ['This is SBAC practice.', 'You will do it at school.']
+    sbac: ['This is SBAC practice.', 'You will do it at school.'],
+    arena: ['This is the IXL Arena.', 'You will do it at school.']   // 12/9: "At school only"
   }, SCHOOL_CHECK_MS = 30000;
   var name = '', teacherView = false, turn = 0, loadedAt = 0, lastR = null, lastAtSchool = null;
   function $(id) { return document.getElementById(id); }
@@ -64,7 +65,7 @@
   function atSchoolNow() { return !window.SchoolClock || SchoolClock.atSchool(); }
   function schoolOnly(it) {   // '' = it can be done here and now; 'test' | 'sbac' = gray, and why
     if (window.SHARE_MODE || atSchoolNow()) return '';
-    return /^sbac-/.test(it.site) ? 'sbac' : it.test ? 'test' : '';
+    return /^sbac-/.test(it.site) ? 'sbac' : it.site === 'ixl-arena' ? 'arena' : it.test ? 'test' : '';
   }
   /* where to start: the first one that can be done here and now */
   function startLine(items, shut) {
