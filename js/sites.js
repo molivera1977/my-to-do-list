@@ -7,6 +7,7 @@
   var SITES = {
     'math-fact-review':           site('Math Fact Review', 'math-fact-review/', 'math-fact-review-all.webp', '🧮'),
     'multi-digit-multiplication': site('Multi-Digit Multiplication', 'multi-digit-multiplication/', 'multi-digit-multiplication-2026.webp?v=1', '✖️'),
+    'multi-digit-division':       site('Multi-Digit Division', 'multi-digit-division/', 'multi-digit-division-2026.webp?v=1', '➗'),   // 12/9: 📌 division assignments
     'gk-hub':                     site("Mr. O's General Knowledge Hub", 'Mr.Os-general-knowledge-hub/', 'Mr.Os-general-knowledge-hub.webp', '🌟'),
     'vocab-practice':             site('Wonders Vocabulary Practice', 'vocab-practice/', 'vocab-practice-2026.webp?v=4', '📖'),
     'the-lab':                    site('The Lab', 'the-lab/', 'the-lab-2026.webp', '🧪'),
