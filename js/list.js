@@ -57,9 +57,19 @@
   }
   function keptOrder() { try { return cleanOrder(localStorage.getItem(ORDER_DEVICE)); } catch (e) { return null; } }
   function keepOrder(order) { try { if (order) localStorage.setItem(ORDER_DEVICE, JSON.stringify(order)); else localStorage.removeItem(ORDER_DEVICE); } catch (e) { /* not kept */ } }
-  function orderFrom(rows) {
-    var row = (rows || []).filter(function (r) { return r && r.name === ORDER_NAME; })[0];
+  function orderFrom(rows, rowName) {
+    var want = rowName || ORDER_NAME;
+    var row = (rows || []).filter(function (r) { return r && r.name === want; })[0];
     return row ? cleanOrder(row.wrongQuestions) : null;
+  }
+  /* ⬆️⬇️ One kid's own order (Marcos 12/9: "can i move the kid's list on the dashboard as well" → one kid only): one more row on the
+     same tab, name "~order|<kid>", saved by ⬆️⬇️ under the kid's name on the dashboard's Who Owes What. That kid's list: the sites
+     placed for them first, in that order; the rest in Mr. O's class order. Kept on this device like the class order. */
+  var KID_ORDER = '~order|';
+  function kidOrderFrom(rows, name) { return orderFrom(rows, KID_ORDER + name); }
+  function keptKidOrder(name) { try { return cleanOrder(localStorage.getItem(ORDER_DEVICE + ':' + name)); } catch (e) { return null; } }
+  function keepKidOrder(name, order) {
+    try { if (order) localStorage.setItem(ORDER_DEVICE + ':' + name, JSON.stringify(order)); else localStorage.removeItem(ORDER_DEVICE + ':' + name); } catch (e) { /* not kept */ }
   }
   function postOrder(order, at) {
     return fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
@@ -106,19 +116,20 @@
       .catch(function () { clearTimeout(timer); return null; });
   }
 
-  /* A list put in Mr. O's order (a new list object) */
-  function ordered(list, order) { return list ? { at: list.at, items: sortItems(list.items, order) } : null; }
+  /* A list put in Mr. O's order, then the kid's own order on top of it (a new list object) */
+  function ordered(list, order, kidOrder) { return list ? { at: list.at, items: sortItems(sortItems(list.items, order), kidOrder) } : null; }
 
   /* → { list, from: 'sheet' | 'device' | 'none' | 'sample' } · list null = no list for this kid yet. Already in Mr. O's order. */
   function load(name) {
     if (sampleOn()) return Promise.resolve({ list: ordered(sampleFor(name), keptOrder()), from: 'sample' });
     return readTab().then(function (rows) {
-      if (!rows) return { list: ordered(kept(name), keptOrder()), from: kept(name) ? 'device' : 'none' };
+      if (!rows) return { list: ordered(kept(name), keptOrder(), keptKidOrder(name)), from: kept(name) ? 'device' : 'none' };
       var row = rows.filter(function (r) { return r && r.name === name; })[0];
-      var list = row ? cleanList(row.wrongQuestions) : null, order = orderFrom(rows);
+      var list = row ? cleanList(row.wrongQuestions) : null, order = orderFrom(rows), kidOrder = kidOrderFrom(rows, name);
       if (list) keep(name, list);
       keepOrder(order);
-      return { list: ordered(list, order), from: 'sheet' };
+      keepKidOrder(name, kidOrder);
+      return { list: ordered(list, order, kidOrder), from: 'sheet' };
     });
   }
   /* For the Teacher screen: every student's list in the dashboard's own order (not sorted), and the saved order.
