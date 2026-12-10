@@ -23,6 +23,7 @@
     'after-the-qps':              site('After the QPS', 'after-the-qps/', 'after-the-qps-bright2-2026.webp', '📖'),
     'inference-practice':         site('Inference Practice', 'inference-practice/', 'inference-practice-2026.webp?v=2', '📖'),
     'find-the-proof':             site('Find The Proof: Looking for Supporting Details and Evidence', 'find-the-proof/', 'find-the-proof-2026.webp', '📖'),
+    'main-idea-and-supporting-details': site('Main Idea and Supporting Details', 'main-idea-and-supporting-details/', 'main-idea-and-supporting-details-2026.webp', '📖'),   // 12/10
     'the-talent-show':            site('The Talent Show - Review and Test', 'class-portal/the-talent-show/', 'talent-show-2026.webp', '📖'),
     'sbac-read-literary':         site('SBAC Practice: Read Literary Texts', 'sbac-read-literary-iab-review/', 'sbac-read-literary-2026.webp', '📖'),
     'rad-practice':               site('R.A.D. Practice', 'rad-practice/', 'rad-practice-2026.webp', '📖'),
