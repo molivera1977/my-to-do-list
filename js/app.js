@@ -1,5 +1,9 @@
 /* Screens: sign in → 📋 the kid's list (each item = the portal card's picture and name, what to do, and a Go button).
    Teacher Access: PIN → pick a student → see that student's list the way the student sees it. Nothing is ever sent. */
+// A refresh opens at the top of the page (Marcos 12/10, a picture of a refreshed page cut off at the top: "when i
+// refresh, why is it starting there … im referring to the spot on the page"; 12/11 "Yes, all 38"). Chrome otherwise
+// puts a refreshed page back near where it was scrolled.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 (function () {
   'use strict';
   var MP = window.MP, LOGIN_KEY = 'todo_student_v1', TEACHER_KEY = 'todo_teacher', RELOAD_AFTER_MS = 30000;
