@@ -15,6 +15,7 @@
     'sbac-inferences-info':       site('SBAC Practice: Inferences (Informational)', 'sbac-inferences-info-fiab-review/', 'sbac-inferences-info-fiab-review-2026.webp?v=1', '📖'),
     'animal-adaptations':         site('Animal Adaptations - Review and Test', 'class-portal/animal-adaptations/', 'animal-adaptations-2026.webp?v=1', '📖'),
     'sbac-base-ten':              site('SBAC Practice: Base Ten', 'sbac-base-ten-iab-review/', 'sbac-base-ten-iab-review-2026.webp?v=2', '🔢'),
+    'math-module-8':              site('Math Module 8 Review and Test', 'math-module-8/', 'math-module-8-2026.webp?v=1', '🔢'),
     'math-module-5':              site('Math Module 5 Review and Test', 'math-module-5/', 'math-module-5-2026.webp?v=1', '🔢'),
     'math-module-4':              site('Math Module 4 Review and Test', 'math-module-4/', 'math-module-4-2026b.webp?v=1', '🔢'),
     'math-module-3':              site('Math Module 3 Review and Test', 'math-module-3/', 'math-module-3-2026.webp?v=3', '🔢'),
