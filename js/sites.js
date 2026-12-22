@@ -13,6 +13,8 @@
     'the-lab':                    site('The Lab', 'the-lab/', 'the-lab-2026.webp', '🧪'),
     'qps-literacy-hub':           site('QPS Literacy Hub', 'qps-literacy-hub/', 'qps-literacy-hub-stops-2026.webp', '📖'),
     'sbac-inferences-info':       site('SBAC Practice: Inferences (Informational)', 'sbac-inferences-info-fiab-review/', 'sbac-inferences-info-fiab-review-2026.webp?v=1', '📖'),
+    'sbac-read-informational':    site('SBAC Practice: Read Informational Texts', 'sbac-read-informational-iab-review/', 'sbac-read-informational-iab-review-2026.webp', '📖'),
+    'sbac-listening':             site('SBAC Practice: Listening', 'sbac-listening-fiab-review/', 'sbac-listening-fiab-review-2026.webp?v=2', '🎧'),
     'animal-adaptations':         site('Animal Adaptations - Review and Test', 'class-portal/animal-adaptations/', 'animal-adaptations-2026.webp?v=1', '📖'),
     'sbac-base-ten':              site('SBAC Practice: Base Ten', 'sbac-base-ten-iab-review/', 'sbac-base-ten-iab-review-2026.webp?v=2', '🔢'),
     'math-module-8':              site('Math Module 8 Review and Test', 'math-module-8/', 'math-module-8-2026.webp?v=1', '🔢'),
