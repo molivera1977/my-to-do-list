@@ -51,7 +51,8 @@
   };
   /* 12/23: a site the dashboard did not know yet is sent as 'portal:<game>' ("Another site"). These were sent that way before they had a
      name here: a list, or Mr. O's saved order, that still holds the old key means the site. */
-  var OLD_KEYS = [[/^portal:ag-/, 'the-ant-and-the-grasshopper'], [/^portal:lab-/, 'the-lab'], [/^portal:qps-/, 'qps-literacy-hub']];
+  var OLD_KEYS = [[/^portal:ag-/, 'the-ant-and-the-grasshopper'], [/^portal:lab-/, 'the-lab'], [/^portal:qps-/, 'qps-literacy-hub'],
+    [/^portal:ixl-teacher$/, 'ixl-teacher']];   // 12/23: a dashboard page opened before the IXL card was added sent it, and saved it first in the order, this way
   function siteKey(k) {
     for (var i = 0; i < OLD_KEYS.length; i++) if (OLD_KEYS[i][0].test(k)) return OLD_KEYS[i][1];
     return k;
