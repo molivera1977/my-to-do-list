@@ -11,7 +11,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     none:    { chip: '⬜ Not started yet', css: 'none' },
     working: { chip: '✏️ You started. Now finish it!', css: 'working' },
     retry:   { chip: '🔁 Try this part again.', css: 'retry' },
-    next:    { chip: '➡️ Do the next part.', css: 'next' }
+    next:    { chip: '➡️ Do the next part.', css: 'next' },
+    week:    { chip: "📅 This is this week's goal.", css: 'next' }   // 12/23 Lexia: the site does not know how many units a student has
   };
   /* 🏫 At school only (12/4, Marcos: "the one thing I want grayed out are tests and SBAC practices. Everything else can be
      done from home except these."): away from school, by the test sites' own school day (school-clock.js: Monday–Friday

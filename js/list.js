@@ -1,12 +1,13 @@
 /* A kid's list: read from the sheet's hidden todo-list tab (one row per kid, sent by the Teacher Dashboard's 📋 Who Owes What),
    checked, and kept on this device so a slow sheet still shows the last list.
    The row's wrongQuestions holds { v: 1, at: ms, items: [{ site, mine, lines: [..], state, note }] }.
-   state: 'none' (not started) · 'working' (started, not finished) · 'retry' (do a part again) · 'next' (the next part). */
+   state: 'none' (not started) · 'working' (started, not finished) · 'retry' (do a part again) · 'next' (the next part) ·
+   'week' (a goal for this week: how far a student got is not known here). */
 (function () {
   'use strict';
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzv8CWv1yyi8NeH04now9UxVL4IZm5yMqqsEGMcgGdrcAOWVB-aSp5siTvSSJXIUpzFMA/exec';
   var TAB = 'todo-list', WAIT_MS = 10000, DEVICE_KEY = 'todo_list_v1:';
-  var STATES = ['none', 'working', 'retry', 'next'];
+  var STATES = ['none', 'working', 'retry', 'next', 'week'];
   /* 🧪 Sample lists (the 12/4 mock-up): every kid sees a made-up list and the sheet is never asked. Off since the dashboard's
      sender (todo.js) was built 12/4: the lists come from the todo-list tab. NOTE: the first read of a missing tab makes the
      sheet create it (Code.js getSheet) — the dashboard's first read does that anyway. */

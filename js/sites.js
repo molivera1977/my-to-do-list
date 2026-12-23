@@ -45,7 +45,9 @@
     'ixl-arena':                  { name: 'IXL Arena', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '🏟️' },
     // 📌 12/23 (Marcos: "let's add an IXL From-Your-Teachers lessons"): the lessons he picked for that student, on IXL's own "From your
     // teacher" tab. Home or school: never gray.
-    'ixl-teacher':                { name: 'IXL: From Your Teacher', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '📌' }
+    'ixl-teacher':                { name: 'IXL: From Your Teacher', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '📌' },
+    // 📗 12/23 (Marcos: "let's add a lexia card and mention getting 20 units for the week"): students get to Lexia through ClassLink
+    'lexia':                      { name: 'Lexia', url: 'https://launchpad.classlink.com/bridgeport', pic: 'images/lexia.svg?v=1', icon: '📗' }
   };
   /* 12/23: a site the dashboard did not know yet is sent as 'portal:<game>' ("Another site"). These were sent that way before they had a
      name here: a list, or Mr. O's saved order, that still holds the old key means the site. */
