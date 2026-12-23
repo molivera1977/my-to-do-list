@@ -18,7 +18,7 @@
   /* Only what the page can show: known keys, plain strings, a known state. Anything else in the row is dropped. */
   function cleanItem(it) {
     if (!it || typeof it !== 'object') return null;
-    var site = text(it.site, 60);
+    var site = MP.siteKey(text(it.site, 60));   // 12/23: an old 'portal:' key → the site's own (js/sites.js)
     if (!site) return null;
     var lines = Array.isArray(it.lines) ? it.lines.map(function (l) { return text(l, 160); }).filter(Boolean).slice(0, 6) : [];
     return { site: site, mine: it.mine === true, lines: lines, note: text(it.note, 160),
@@ -43,7 +43,7 @@
     if (typeof raw === 'string') { if (!raw.trim()) return null; try { data = JSON.parse(raw); } catch (e) { return null; } }
     if (!Array.isArray(data)) return null;
     var seen = {};
-    var keys = data.map(function (k) { return text(k, 60); }).filter(function (k) { if (!k || seen[k]) return false; seen[k] = true; return true; });
+    var keys = data.map(function (k) { return MP.siteKey(text(k, 60)); }).filter(function (k) { if (!k || seen[k]) return false; seen[k] = true; return true; });
     return keys.length ? keys.slice(0, 80) : null;
   }
   /* The items in Mr. O's order. A site he never placed keeps its place after the ones he did, in the dashboard's order.

@@ -21,6 +21,7 @@
     'math-module-5':              site('Math Module 5 Review and Test', 'math-module-5/', 'math-module-5-2026.webp?v=1', '🔢'),
     'math-module-4':              site('Math Module 4 Review and Test', 'math-module-4/', 'math-module-4-2026b.webp?v=1', '🔢'),
     'math-module-3':              site('Math Module 3 Review and Test', 'math-module-3/', 'math-module-3-2026.webp?v=3', '🔢'),
+    'the-ant-and-the-grasshopper': site('The Ant and the Grasshopper - Review and Test', 'class-portal/the-ant-and-the-grasshopper/', 'the-ant-and-the-grasshopper-2026.webp?v=1', '📖'),   // 12/23
     'dollars-and-sense':          site('Dollars and Sense - Review and Test', 'class-portal/dollars-and-sense/', 'dollars-and-sense-2026.webp', '📖'),
     'parts-of-speech-hq':         site('Parts of Speech HQ', 'parts-of-speech-hq/', 'parts-of-speech-hq-2026.webp', '📖'),
     'after-the-qps':              site('After the QPS', 'after-the-qps/', 'after-the-qps-bright2-2026.webp', '📖'),
@@ -41,8 +42,19 @@
     'sbac-place-value':           site('SBAC Practice: Place Value', 'sbac-place-value-fiab-review/', 'sbac-place-value-fiab-review.webp', '🔢'),
     'rad-online-quiz-1':          site('R.A.D. Online Quiz 1', 'rad-online-quiz-1/', 'rad-online-quiz-1.webp', '📖'),
     // 🏟️ 12/9: the IXL Arena (the dashboard sends it from the IXL Finish List). The portal's own IXL card: its picture and sign-in link.
-    'ixl-arena':                  { name: 'IXL Arena', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '🏟️' }
+    'ixl-arena':                  { name: 'IXL Arena', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '🏟️' },
+    // 📌 12/23 (Marcos: "let's add an IXL From-Your-Teachers lessons"): the lessons he picked for that student, on IXL's own "From your
+    // teacher" tab. Home or school: never gray.
+    'ixl-teacher':                { name: 'IXL: From Your Teacher', url: 'https://www.ixl.com/signin', pic: PIC + 'ixl.webp', icon: '📌' }
   };
+  /* 12/23: a site the dashboard did not know yet is sent as 'portal:<game>' ("Another site"). These were sent that way before they had a
+     name here: a list, or Mr. O's saved order, that still holds the old key means the site. */
+  var OLD_KEYS = [[/^portal:ag-/, 'the-ant-and-the-grasshopper'], [/^portal:lab-/, 'the-lab'], [/^portal:qps-/, 'qps-literacy-hub']];
+  function siteKey(k) {
+    for (var i = 0; i < OLD_KEYS.length; i++) if (OLD_KEYS[i][0].test(k)) return OLD_KEYS[i][1];
+    return k;
+  }
   window.MP = window.MP || {};
   window.MP.sites = SITES;
+  window.MP.siteKey = siteKey;
 })();
